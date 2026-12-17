@@ -1,0 +1,35 @@
+# Optional machine settings of ARISE. Copy to site.toml at the repository root (or point $ARISE_SITE at a copy);
+# every value has a default, and environment variables (arise/site.py) take precedence.
+
+[python]
+# The interpreter that runs GaP graphs in subprocesses (default: the current one; env GAP_PYTHON).
+# harness = "/path/to/venv/bin/python"
+
+[paths]
+# Ledgers and scratch output (default: <repo>/work/gap_runs; env GAP_RUNS).
+# runs = "/path/to/gap_runs"
+# Folders appended to sys.path for simulator packages that are not pip-installed.
+sys_path = []
+
+[gpus]
+# GPU ids episodes may use (default: the visible GPUs).
+# devices = [0]
+
+[skills]
+# GaP skill registries, e.g. a clone of https://github.com/graph-robots/open-robot-skills
+# (env GAP_SKILL_REGISTRIES, ':'-separated). They load as views without the cuRobo-only bundles
+# (arise/README.md, "Skills").
+vision = []                                   # e.g. ["/path/to/open-robot-skills"]
+
+[backends.libero]
+# root = "/path/to/LIBERO"            # env LIBERO_ROOT
+
+[backends.aloha]
+# act_repo = "/path/to/act"           # env ALOHA_ACT_ROOT
+
+[backends.robotwin]
+# python = "/path/to/robotwin/bin/python"   # env ROBOTWIN_PYTHON
+# bench_root = "/path/to/robotwin_splits"   # holds splits/<task>_gapdev.json, splits/<task>_gapfinal.json
+#                                           # (default <repo>/data/robotwin); the RoboTwin checkout is $ROBOTWIN_ROOT
+# devices = [0]
+# render_cap = 2

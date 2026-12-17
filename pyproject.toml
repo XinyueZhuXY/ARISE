@@ -1,0 +1,37 @@
+[project]
+name = "arise"
+version = "0.1.0"
+description = "ARISE: AR Iterative Self-Improvement Harness. A coding agent writes a Graph-as-Policy program for a simulated robot task and checks it on development and held-out scenes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  # The graph runtime the programs are written for (Graph-as-Policy, https://graph-robots.github.io/gap/).
+  # Pinned to the commit Agentic Data Curation's programs were validated on.
+  "graph-as-policy @ git+https://github.com/graph-robots/graph-as-policy.git@4052ff1f02a5225d39679b270aacf66421c339eb",
+  "graph-as-policy-core @ git+https://github.com/graph-robots/graph-as-policy.git@4052ff1f02a5225d39679b270aacf66421c339eb#subdirectory=gap-core",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pyyaml>=6.0",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+"Agentic Data Curation" = "https://github.com/YolandaXZhu/agentic-data-curation"
+"Graph-as-Policy" = "https://github.com/graph-robots/graph-as-policy"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["arise*"]
+
+[tool.setuptools.package-data]
+arise = ["tasks/**/*.json", "prompts/*.md", "perturb/presets/*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

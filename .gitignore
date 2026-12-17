@@ -1,0 +1,23 @@
+# machine settings (copy site.example.toml)
+site.toml
+# workspaces, ledgers and run output
+work/
+data/*
+!data/robotwin/
+data/robotwin/*
+# RoboTwin scene lists of the development and held-out splits (arise/tasks/robotwin/*.json)
+!data/robotwin/splits/
+workspaces/
+*.control/
+# caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+MUJOCO_LOG.TXT
+# simulator environments and checkouts (setup/)
+envs/
+third_party/
